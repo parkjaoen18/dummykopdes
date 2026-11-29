@@ -1,0 +1,17 @@
+/vendor
+/node_modules
+/.phpunit.cache
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+/storage/*.key
+/storage/pail
+database/*.sqlite
+database/*.sqlite-journal
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/public/storage
+/public/hot

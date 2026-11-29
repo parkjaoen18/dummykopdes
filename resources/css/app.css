@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@source "../views";
+
+/* Token desain KOPDES Merah Putih (design.md 6.2) */
+@theme {
+    --color-brand: #C62828;
+    --color-brand-hover: #A61F1F;
+    --color-brand-soft: #FDECEC;
+    --color-bg: #F6F7F9;
+    --color-line: #E3E7EC;
+    --color-ink: #17212B;
+    --color-ink2: #52606D;
+    --color-ink3: #9AA4B2;
+    --color-ok: #16794C;
+    --color-ok-soft: #E8F5EE;
+    --color-warn: #8A4B08;
+    --color-warn-soft: #FFF4E0;
+    --color-danger: #B42318;
+    --color-danger-soft: #FDECEA;
+    --color-info: #1D4ED8;
+    --color-info-soft: #EAF1FE;
+    --font-sans: Inter, "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+@layer base {
+    html { font-size: 14px; }
+    body { @apply bg-bg text-ink font-sans antialiased; line-height: 20px; font-variant-numeric: tabular-nums; }
+    [x-cloak] { display: none !important; }
+    :focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+    h1 { @apply text-2xl font-bold; line-height: 30px; }
+    h2 { @apply text-xl font-semibold; line-height: 26px; }
+    h3 { @apply text-base font-semibold; line-height: 22px; }
+}
+
+@layer components {
+    .card { @apply bg-white border border-line rounded-lg p-4 shadow-sm; }
+    .card-flat { @apply bg-white border border-line rounded-lg; }
+
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 h-10 font-semibold text-sm border border-transparent cursor-pointer transition select-none; }
+    .btn:disabled, .btn[disabled] { @apply opacity-50 cursor-not-allowed; }
+    .btn-primary { @apply bg-brand text-white hover:bg-brand-hover; }
+    .btn-secondary { @apply bg-white text-ink border-line hover:bg-bg; }
+    .btn-ghost { @apply bg-transparent text-ink2 hover:bg-bg; }
+    .btn-danger { @apply bg-danger text-white hover:opacity-90; }
+    .btn-success { @apply bg-ok text-white hover:opacity-90; }
+    .btn-lg { @apply h-14 text-base px-6 rounded-lg; }
+    .btn-sm { @apply h-8 px-3 text-xs; }
+
+    .label { @apply block text-sm font-medium text-ink mb-1; }
+    .input, .select, .textarea { @apply w-full rounded-md border border-line bg-white px-3 h-10 text-sm text-ink placeholder:text-ink3; }
+    .textarea { @apply h-auto py-2; }
+    .input-money { @apply text-right font-semibold; }
+    .help { @apply text-xs text-ink2 mt-1; }
+    .err { @apply text-xs text-danger mt-1 font-medium; }
+
+    .tbl { @apply w-full text-sm; }
+    .tbl thead th { @apply sticky top-0 bg-bg text-left text-xs font-semibold text-ink2 uppercase tracking-wide px-3 py-2 border-b border-line; }
+    .tbl tbody td { @apply px-3 py-3 border-b border-line align-middle; }
+    .tbl tbody tr:hover { @apply bg-bg/60; }
+    .num { @apply text-right tabular-nums whitespace-nowrap; }
+
+    .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold; }
+    .badge-ok { @apply bg-ok-soft text-ok; }
+    .badge-warn { @apply bg-warn-soft text-warn; }
+    .badge-danger { @apply bg-danger-soft text-danger; }
+    .badge-info { @apply bg-info-soft text-info; }
+    .badge-neutral { @apply bg-bg text-ink2 border border-line; }
+
+    .banner { @apply rounded-md px-4 py-3 text-sm flex items-start gap-2 border; }
+    .banner-ok { @apply bg-ok-soft text-ok border-ok/20; }
+    .banner-warn { @apply bg-warn-soft text-warn border-warn/20; }
+    .banner-danger { @apply bg-danger-soft text-danger border-danger/20; }
+    .banner-info { @apply bg-info-soft text-info border-info/20; }
+
+    .nav-link { @apply flex items-center gap-2 rounded-md px-3 h-10 text-sm font-medium text-ink2 hover:bg-bg; }
+    .nav-link-active { @apply bg-brand-soft text-brand font-semibold; }
+    .money-lg { @apply text-3xl font-bold tabular-nums; }
+    .stat { @apply bg-white border border-line rounded-lg p-4 shadow-sm; }
+    .stat .k { @apply text-xs font-semibold text-ink2 uppercase tracking-wide; }
+    .stat .v { @apply text-2xl font-bold mt-1 tabular-nums; }
+    .modal-bg { @apply fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4; }
+    .modal { @apply bg-white rounded-lg shadow-xl w-full max-w-lg max-h-[92vh] overflow-auto p-5; }
+}
+
+/* Struk thermal */
+.receipt { font-family: ui-monospace, Menlo, Consolas, monospace; color: #000; background: #fff; margin: 0 auto; padding: 4mm; font-size: 12px; line-height: 1.35; }
+.receipt-80 { width: 80mm; }
+.receipt-58 { width: 58mm; font-size: 11px; }
+.receipt hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+.receipt .row { display: flex; justify-content: space-between; gap: 6px; }
+.receipt .c { text-align: center; }
+.receipt .b { font-weight: 700; }
+@media print {
+    @page { margin: 0; }
+    body { background: #fff !important; }
+    .no-print { display: none !important; }
+    .receipt { padding: 2mm; }
+}
