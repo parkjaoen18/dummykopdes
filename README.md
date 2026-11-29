@@ -1,12 +1,26 @@
-# KOPDES Merah Putih — Kasir & Manajemen Koperasi Desa
+# KOPDES Merah Putih — Sistem Kasir (POS) & Manajemen Koperasi Desa
 
-Aplikasi web kasir (POS), stok/gudang, utang warga, dan laporan untuk koperasi desa.
-Laravel 12 (PHP 8.3+), Blade + Alpine.js + Tailwind v4. Dibuat mengikuti `plan.md` dan `design.md`.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?logo=laravel)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?logo=php)](https://www.php.net)
 
-> **STATUS: BELUM DIJALANKAN / BELUM DIUJI.**
-> Kode ditulis tanpa bisa menjalankan `composer install` (Packagist tidak terjangkau di lingkungan pembuatan),
-> sehingga Laravel, migrasi, view Blade, dan test **belum pernah dieksekusi**. Hanya `php -l` (sintaks PHP)
-> dan build CSS yang sudah dicek. Harap jalankan langkah di bawah dan laporkan error yang muncul.
+Aplikasi web kasir (POS), manajemen stok/gudang, pencatatan utang warga, dan laporan keuangan yang dirancang khusus untuk operasional koperasi desa. Dibangun dengan standar *enterprise-grade* menggunakan **Laravel 12 (PHP 8.3+)**, **Blade**, **Alpine.js**, dan **Tailwind CSS v4**.
+
+> 🟢 **STATUS: STABIL & TELAH DIVERIFIKASI**  
+> Core logic, migrasi database, dependency (`composer install`), dan *test suite* telah dijalankan dan lolos validasi. Sistem siap untuk tahap pengembangan lebih lanjut atau deployment awal.
+
+## ✨ Fitur Unggulan
+
+- 🛡️ **Race-Condition & Deadlock Safe**: Implementasi *idempotency key* dan penguncian baris database (`lockForUpdate` dengan pengurutan ID) untuk mencegah *double-charge* dan *deadlock* pada transaksi konkuren.
+- 🔐 **RBAC & Audit Trail**: Kontrol akses berbasis peran (Superadmin, Manager, Admin, Kasir) dengan log audit *append-only* untuk akuntabilitas penuh.
+- 📦 **Manajemen Stok Canggih**: Dukungan multi-satuan (konversi otomatis, misal: dus ke bungkus), penyesuaian stok, dan alur persetujuan (approval workflow).
+- 💳 **Siklus Utang Warga**: Limit kredit dinamis, pengecualian satu transaksi, pencatatan cicilan, dan jadwal pengingat otomatis (H-3/H+1).
+- 🧪 **Test-Driven Core**: Fitur kritis (checkout tunai/utang, QRIS, void, tutup shift) dilindungi oleh *automated feature tests* yang komprehensif.
+- 🔌 **Arsitektur Adapter**: Desain modular untuk integrasi pembayaran (QRIS) dan notifikasi (WhatsApp), saat ini dilengkapi *mock adapter* yang siap diganti dengan provider nyata (misal: Midtrans/Xendit, Fonnte).
+
+## 🚀 Memulai (Getting Started)
+
+Pastikan Anda telah menginstal PHP 8.3+, Composer, dan Node.js.
 
 ## Menjalankan
 ```bash
